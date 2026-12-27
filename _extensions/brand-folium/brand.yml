@@ -1,0 +1,408 @@
+# Quarto hands this file to Pandoc several times over in one environment variable, which Linux limits to 128 KB.
+# Keep it small, and place images in assets instead
+meta:
+  name:
+    short: Folium
+    full: Folium Quarto Theme
+  link:
+    home: https://royfrancis.github.io/quarto-brand-folium/
+    github: https://github.com/royfrancis/quarto-brand-folium
+  description: >
+    A calm, green Quarto brand theme for project reports, built around lime
+    and mist, dark ink text, rounded type, and a quiet labyrinth texture.
+
+logo:
+  images:
+    favicon:
+      path: assets/favicon.png
+      alt: Folium
+    nbis-scilifelab:
+      path: assets/nbis-scilifelab.svg
+      alt: NBIS and SciLifeLab
+    nbis-scilifelab-dark:
+      path: assets/nbis-scilifelab-dark.svg
+      alt: NBIS and SciLifeLab
+  # Quarto takes the website favicon from the small logo
+  small: favicon
+  medium:
+    light: nbis-scilifelab
+    dark: nbis-scilifelab-dark
+
+color:
+  palette:
+    # Greens
+    lime: "#95b540"
+    lime-dark: "#567318"
+    lime-light: "#bdd775"
+    mist: "#e9f2d1"
+    mist-light: "#f4f8e8"
+
+    # Text, Code and Neutrals
+    ink: "#1c2833"
+    steel: "#496985"
+    steel-light: "#8fb0cc"
+    gray: "#696969"
+    smoke: "#f5f5f5"
+    white: "#ffffff"
+
+    # Supporting Semantics
+    sage: "#6b9f7f"
+    sage-light: "#8cc3a2"
+    berry: "#b5495b"
+    berry-light: "#e58a9a"
+    rust: "#cf6a45"
+    rust-light: "#e89573"
+    gold: "#d4a02f"
+    gold-light: "#e6bd5c"
+
+    # Dark Mode Text
+    lichen: "#dfe5d8"
+    stone: "#a3ad99"
+
+    # Dark Mode Surfaces
+    canopy: "#2c3a14"
+    pine: "#12160f"
+    moss: "#1a2016"
+    fern: "#262e20"
+
+  foreground:
+    light: ink
+    dark: lichen
+  background:
+    light: white
+    dark: moss
+  primary: lime
+  secondary: lime-light
+  tertiary: mist
+  success:
+    light: sage
+    dark: sage-light
+  info:
+    light: steel
+    dark: steel-light
+  warning:
+    light: gold
+    dark: gold-light
+  danger:
+    light: berry
+    dark: berry-light
+  light:
+    light: smoke
+    dark: fern
+  dark:
+    light: ink
+    dark: pine
+
+typography:
+  fonts:
+    - family: Nunito
+      source: google
+      weight: [400, 500, 600, 700]
+      style: [normal, italic]
+    - family: Fira Mono
+      source: google
+      weight: [400, 500, 700]
+
+  base:
+    family: Nunito
+    weight: 400
+  headings:
+    family: Nunito
+    weight: 600
+    color:
+      light: ink
+      dark: mist-light
+  monospace:
+    family: Fira Mono
+    weight: 400
+  monospace-inline:
+    color:
+      light: steel
+      dark: steel-light
+    background-color:
+      light: smoke
+      dark: fern
+  monospace-block:
+    color:
+      light: steel
+      dark: steel-light
+    background-color:
+      light: smoke
+      dark: pine
+    line-height: 1.4
+  link:
+    color:
+      light: lime-dark
+      dark: lime-light
+    decoration: underline
+
+defaults:
+  bootstrap:
+    # Set here because the website defaults would otherwise win. The border is translucent to suit both modes
+    functions: |
+      $border-color: rgba(#696969, 0.3);
+      $border-radius: 6px;
+      $font-size-root: 18px;
+      $h1-font-size: 1.802rem;
+      $h2-font-size: 1.602rem;
+      $h3-font-size: 1.424rem;
+      $h4-font-size: 1.266rem;
+      $h5-font-size: 1.125rem;
+      $h6-font-size: 1rem;
+    defaults:
+      # Web-only sizes, kept here so that slides keep their own scale
+      font-size-base: "1rem"
+      code-font-size: "0.85em"
+      body-emphasis-color: "$body-color"
+      toc-inactive-border: "$border-color"
+      # Light and dark mode are compiled separately, so the mode is read from the background
+      navbar-bg: "if(lightness($body-bg) < 50%, $brand-canopy, $brand-mist)"
+      navbar-fg: "if(lightness($body-bg) < 50%, $brand-mist, $brand-ink)"
+      navbar-hl: "if(lightness($body-bg) < 50%, $brand-lime-light, $brand-lime-dark)"
+      footer-bg: "$body-bg"
+      footer-fg: "if(lightness($body-bg) < 50%, $brand-stone, $brand-gray)"
+      quarto-search-collapse-icon-size: "1.1rem"
+      sidebar-bg: "$body-bg"
+      code-block-border-color: "transparent"
+      callout-border-width: "1px"
+      callout-color-note: "$primary"
+      callout-color-tip: "$success"
+      callout-color-important: "$danger"
+      callout-color-caution: "if(lightness($body-bg) < 50%, $brand-rust-light, $brand-rust)"
+      callout-color-warning: "$warning"
+      accordion-button-active-bg: "$navbar-bg"
+      accordion-button-active-color: "$body-color"
+      accordion-icon-active-color: "$body-color"
+      list-group-disabled-color: "$footer-fg"
+      list-group-action-color: "$body-color"
+      mermaid-edge-color: "$navbar-hl"
+      mermaid-node-fg-color: "$body-color"
+      mermaid-label-fg-color: "$body-color"
+    rules: |
+      $is-dark: lightness($body-bg) < 50%;
+
+      /* One color across navbar and banner. Low specificity keeps title-block-banner settings working */
+      .navbar, header .quarto-title-banner {
+        background-color: $navbar-bg;
+        border: 0;
+      }
+      .navbar-nav { font-size: 0.85em; letter-spacing: 0.1em; }
+
+      /* Brand logo in the navbar or sidebar. Logos set by the website keep the Quarto size */
+      .navbar-logo[src*="nbis-scilifelab"] { height: 20px; margin-right: 0.5rem; }
+      .sidebar-logo[src*="nbis-scilifelab"] { width: 11rem; }
+      .nav-fixed #quarto-sidebar .sidebar-logo-link:has([src*="nbis-scilifelab"]) { display: none; }
+      /* On phones the logo stands in for the website title, since both don't fit */
+      @include media-breakpoint-down(sm) {
+        .navbar-brand-logo:has([src*="nbis-scilifelab"]) + .navbar-brand { display: none; }
+      }
+
+      /* Labyrinth texture, a seamless tile drawn as a banner background so that custom banners replace it */
+      $labyrinth: if($is-dark, rgba($brand-lime-light, 0.05), rgba($brand-lime, 0.08));
+      header .quarto-title-banner {
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320"><path fill="#{colorToRGB(rgba($labyrinth, 1))}" fill-opacity="#{alpha($labyrinth)}" d="M-6-7q2-1 2 2t-1 3-2-2zM19-9q7-1 8 6t-4 10-10 8-3 11 8 9 11 5 11 2 12-3 8-9 9-5 11-4 6-11 7-9 11-3 12 0 11-3 11-3 12 0 12 0 14 0 2 4-12 4-12-1-12 2-10 7-10 4-12-1-11 4-6 11-7 8-11 4-10 6-9 10 2 7 11-2 10-7 11-7 8 4-4 10-10 7-10 4-12 0-10 5-8 9-10 8-9-3 1-12 10-7 11-7-1-9-12-1-8 9-8 7-9 7-1 11 8 9 9 9 1 11-5 10-10 7-4 9 9 8 8 8 5 11 5 10 7 9 11 5 12 2 13 2 10-4 4-12-1-12-6-10-1-11 2-13 5-8 12-3 13-3 10 4-2 10-11 2-11 2-4 11 3 12 4 11 0 12 4 8 10-4 2-12-5-12-3-11 6-8 8 5 4 12 3 11 0 12-5 11-9 9-10-1-10-3-10 6-11 3-12-2-11-3-12-2-11-4-6-9-5-10-6-11-7-10-10-7-6-9 2-12 8-8 9-7-3-9-9-9-4-11-2-12-1-13 4-6 10 3 9-4-3-9-10-7-6-10-1-12 6-10 8-10zM46-7q8-1 14 1t13-1 7 3-5 11-11 5-9-6-10-9zM206-8q8 0 13 3t6 9-3 11-4 11 4 12 1 10-8-1-7-11-7-9-11-6-8-9 4-9 9 3 9 8 7-5-6-12zM240-9q8-1 11 4t1 11-5 11-2 11 4 12 5 11 6 10 9 8 11 4 12 2 9 7-2 10-11 1-10-8-11-5-12 3-9 8-9 8-7 8-5 11-8 6-10 4-5 10 2 12 8 9 12 4 10-4 10-4 12 2 12-2 12 0 12 1 4-9-9-7-13 2-12 2-12-1-9-6-3-11 2-12 8-9 11-6 11-2 8 8-3 10-11 0-10 3 0 11 10 2 11-5 11 0 11 7 11 4 8-8 8-6 4 8-1 13 0 11-6-1-11-2-3 9 9 8 8 8 3 11 1 14-4 4-7-10-6-11-7-9-10-6-12-3-12 2-12 2-12-3-7 5 5 10 4 8-5 11 1 11 10 1 5-10-2-12 6-8 13-3 11 1 10 6 9 10-2 9-11-1-9-9-9-1-6 11-2 13-6 9-12 0-11 2-8 9-9 8-8 9-3 11 1 12 1 12 2 12 6 11 3 10-7 3-9-7-7-10-2-11 1-12 0-12-2-11-8-9-9-9-10-4-13 0-7-7 6-9 11 2 11 2 5-9-4-11-4-11-3-12-1-12 0-12 6-8 10-6 3-11 0-13-2-11-1-11 5-11 7-10 0-11-6-11-7-10-11-5-7 7-2 11-8 6-8 9-8 8-12 1-12-3-12-2-9-5 1-11 10-2 11 6 11 2 11-4 8-9 5-11 8-9 6-9-7-6-10 5-8 10-7-3-1-13 7-8 11-4 12-1 6 8 3 10 10 5 10 7 7 9 6 10 5 12 2 12-5 9-8 9 1 11 9 0 7-11 8-9 5-9-6-11-4-12 7-5 7 8 5 11 9 0 1-10-7-10-6-11-4-11 1-11 4-11-2-12zM273-8q7 0 7 4t-2 10-4 11-1 11 4 11 7 10 1 11-8 3-7-9-5-11-4-11-2-12 2-11 4-11zM297-8q7 0 15 0t2 5-10 9-3 10 2 12 3 12 5 11 9 7 7 8 1 12 0 12-1 12-6 0-6-12-1-12-5-10-10-7-4-9-3-12-5-11 0-11 7-10 1-10zM327 7q1 7 1 14t0 14-5 6-7-8-1-13 6-13zM36 9q8 1 12 7t-3 10-13 1-5-11zM116 25q6 3 5 10t5 8 10 3 1 8-9 6-10-4-7-9-7-10 1-10zM174 64q8 0 11 5t0 11-8 11-4 11 2 12 3 12 0 12-9 5-8-7 1-12 1-12-6-10-7-10 6-5 12-4 1-12zM72 83q6-1 12 1t9 8 9 5 13-2 7 6-6 9-13 1-13 0-5 8-5 9-7 8-3 11-9 7-4 9 9 5 11 2 0 9-11 4-12-4-10-8-4-11 7-8 9-8 5-11 5-11 7-9 9-7-2-8-11-1-9 8-6 11-5 11-5 11-8 9-9-3 2-10 8-9 3-11 4-11 8-9 9-7zM303 101q5 3 9 8t-1 9-11 2-9-7 2-10zM139 101q7 1 8 7t1 12 5 11 1 11 1 10 5 10-1 12-2 12 1 11 8 9 2 10-10 1-11-2-8 9-4 10 3 9 8 9 11 4 13 1 9 6 5 11 2 12-1 12-2 12-7 8-12 1-12-1-11 4-11 5-12 1-12 0-13 0-2-4 10-5 11 0 12-2 10-7 10-7 2-9-1-13 9-4 6 10-6 11 0 8 12 1 6-10 1-13-3-11-10-3-11-1-9-7-10-8-10 2 0 9 10 6 5 9-3 12-8 9-11 6-11 2-6-8-4-11-4-11 7-6 8 8 6 11 8-2 2-13-6-9-10-6-11-1-11 5-11-1-12-4-12-1-11-3-9-7-10-3-9-5-2-12 7-8 8 4 3 13 7 5 12 1 12 2 12 1 11 2 11-1 12-1 12 0 11-5 5-10-1-11 3-10 10-7 6-9 0-12 0-12-2-11-5-11-1-12 1-11-5-10-3-11zM226 130q6 2 7 9t-5 10-10-2-1-12zM188 166q-4 6-3 12t3 12 1 12 5 11 11 0 1-11-9-10 1-9 6-10-6-9zM-2 169q6 5 7 11t5 11 9 9 2 11-8 5-8-8-7-11-5-11-1-14zM210 177q-2 5 2 10t7 10-1 10-4 11-3 10-9 2-10 3 0 11 10 4 8-8 7-8 9-6 3-10 1-11 2-11-3-12-10-8zM284 215q6 3 11 7t9-2 10-3 5 9-7 9-12 2-12-2-10-6-2-11zM42 216q6 2 12 4t12 4 12 0 12-2 12-3 11 0 2 9-10 7-13 1-12-1-12 2-11-1-11-4-12-3-2-9zM-4 219q4 3 3 9t-4 3-3-9zM326 229q2 3 1 8t-2 2-1-8zM260 241q6-1 12-1t10 5 7 10-3 9-10-2-10-7-12 2-11 6-6 9 0 12 4 12 6 11 6 11-2 9-9-2-7-10-6-10-4-11-1-12 0-12 5-11 9-9 10-6zM305 248q7 0 13 4t9 10-2 6-12-1-13-4-4-9zM-3 253q5 3 11 5t11 5 11 6 11 4 11 2 12 2 10 6 7 11 3 11-3 11-8 9-11 3-10-4-9-9-2-11 9-3 9 9 9 3 3-10-8-10-11-3-12-2-11-5-10-5-11-6-11-5-5-9zM262 271q6 3 12 0t11 1 10 5 11 2 12 3 9 8-2 8-11-2-11-5-11-1-11-4-11-3-7 8 6 8 13 2 12 3 12 1 9 5-2 10-10 5-7-6-8-7-7 7-8 8-7-2-1-9-3-12-6-10-6-10 2-11zM-3 282q5 2 11 5t12 5 8 7 0 11-2 12-7 6-12-1 1-6 6-11-6-9-11-5-5-9zM-4 309q2 3 0 7t-3 1 0-7zM189 322q5 2 4 4t-6 2-4-4z"/></svg>');
+        background-size: 160px;
+      }
+
+      /* Mode switch as a moon or sun mask in the text color. Important overrides the default images */
+      $toggle-icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      @if $is-dark {
+        $toggle-icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+      }
+      .quarto-color-scheme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        transition: background-color 0.15s;
+        &.top-right { z-index: $zindex-fixed; color: $body-color; }
+        body:has(.quarto-title-banner) > &.top-right { color: bannerColor(); }
+        .sidebar-navigation & { margin-block: -0.2rem; }
+        &:hover, &:focus-visible { background-color: color-mix(in srgb, currentcolor 14%, transparent); }
+        .bi { display: block; padding: 0; line-height: 1; }
+        .bi::before {
+          display: block;
+          width: 1.1rem;
+          height: 1.1rem;
+          background: currentcolor !important;
+          mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">#{$toggle-icon}</svg>') center / contain no-repeat;
+        }
+      }
+
+      /* Search icon aligned with the other icons, slightly thicker */
+      .navbar #quarto-search .aa-DetachedSearchButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        .aa-SubmitIcon { display: block; stroke: currentcolor; stroke-width: 0.2; }
+      }
+
+      /* Keeps the switch beside the search icon in a collapsed navbar */
+      @each $size in (sm, md, lg, xl, xxl) {
+        @include media-breakpoint-down($size) {
+          .navbar-expand-#{$size} .navbar-brand-container { flex: 1; max-width: none; }
+        }
+      }
+
+      /* Text sizes */
+      .largest { font-size: 1.953em; }
+      .larger { font-size: 1.563em; }
+      .large { font-size: 1.25em; }
+      .small { font-size: 0.8em; }
+      .smaller { font-size: 0.64em; }
+      .smallest { font-size: 0.512em; }
+
+      /* Section numbers follow the heading color */
+      :is(h1, h2, h3, h4, h5, h6) .header-section-number { color: inherit; }
+
+      /* Captions, margin notes and other muted text, which would otherwise take the pale secondary color */
+      $muted: $footer-fg;
+      :root { --bs-secondary-color: #{$muted}; --bs-tertiary-color: #{$muted}; }
+      caption, figcaption, .figure-caption, .panel-caption, .subfigure-caption, .table-caption, .margin-caption, .column-margin, .column-margin figcaption, aside, .aside, .quarto-layout-cell[data-ref-parent] caption, .form-text, .form-control::placeholder { color: $muted; }
+
+      /* Tables */
+      table { font-size: 0.85em; }
+      table :is(th, td) { vertical-align: middle; }
+
+      /* Buttons, badges and alerts, plain buttons and badges look like the primary ones */
+      .btn-xs { --bs-btn-padding-y: 0.125rem; --bs-btn-padding-x: 0.25rem; --bs-btn-font-size: 0.75rem; }
+      main .btn { --bs-btn-border-radius: 0.4em; } /* scales with button size */
+      main p > .btn { margin-block: 0.2rem; }
+      @mixin button($fill, $ink) {
+        @include button-variant($fill, $fill, $ink, darken($fill, 5%), darken($fill, 5%), $ink, darken($fill, 10%), darken($fill, 10%), $ink, $fill, $fill, $ink);
+      }
+      :where(main) .btn:where(:not([class*="btn-outline"], .btn-link, .btn-light, .btn-dark)), .btn.code-tools-button { @include button($primary, $brand-smoke); }
+      .badge:not([class*="bg-"]) { color: $brand-smoke; background-color: $primary; border-radius: $border-radius; }
+      $inks: ("primary": $brand-smoke, "secondary": $brand-ink, "tertiary": $brand-ink);
+      $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
+      @each $name, $color in $colors {
+        $ink: map-get($inks, $name) or color-contrast($color);
+        main .btn-#{$name} { @include button($color, $ink); }
+        .badge.badge-#{$name} { color: $ink; background-color: $color; }
+        .alert.alert-#{$name} {
+          color: $body-color;
+          background-color: mix($body-bg, $color, 85%);
+          border-color: mix($body-bg, $color, 60%);
+        }
+      }
+      /* Outline buttons that would be too faint */
+      main .btn-outline-dark { @include button-outline-variant($body-color, $body-bg); }
+      main .btn-outline-secondary { --bs-btn-color: #{if($is-dark, $secondary, $body-color)}; }
+      .btn a, .badge a { color: inherit !important; text-decoration: none; }
+      @each $name, $color in map-merge($colors, ("light": $gray-500, "dark": $body-color)) {
+        .list-group-item-#{$name}:not(.active) {
+          --bs-list-group-color: #{$body-color};
+          --bs-list-group-bg: #{mix($body-bg, $color, 85%)};
+          --bs-list-group-border-color: #{$border-color};
+          --bs-list-group-action-hover-bg: #{mix($body-bg, $color, 75%)};
+        }
+      }
+
+      /* Callouts with a neutral border, the type shows in the header tint. Icons are masks so that they follow the text color */
+      div.callout.callout.callout { border: 1px solid $border-color; border-radius: $border-radius; }
+      .callout .callout-icon::before { background: currentcolor !important; mask: var(--callout-icon) center / contain no-repeat; }
+      .callout-caution .callout-icon-container { padding-top: 0 !important; }
+      $icons: (
+        "note": (512, '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>'),
+        "tip": (384, '<path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/>'),
+        "warning": (512, '<path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/>'),
+        "caution": (512, '<path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/>'),
+        "important": (512, '<path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/>')
+      );
+      @each $name, $icon in $icons {
+        .callout-#{$name} { --callout-icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 #{nth($icon, 1)} 512">#{nth($icon, 2)}</svg>'); }
+      }
+      @if $is-dark {
+        @each $name, $color in ("note": $callout-color-note, "tip": $callout-color-tip, "important": $callout-color-important, "caution": $callout-color-caution, "warning": $callout-color-warning) {
+          div.callout-#{$name}.callout.callout-style-default > .callout-header { background-color: mix($color, $body-bg, 25%); }
+        }
+      }
+
+      /* Blockquote */
+      blockquote, .blockquote {
+        padding: 0.75rem 1.25rem;
+        color: $body-color;
+        background-color: if($is-dark, $brand-fern, $brand-mist-light);
+        border-left: 0.25rem solid $primary;
+        border-radius: $border-radius;
+      }
+      :is(blockquote, .blockquote) > :last-child { margin-bottom: 0; }
+
+      /* Quarto ignores code-overflow in a brand */
+      main pre > code, main pre > code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }
+      pre.numberSource code > span {
+        margin-right: -4em;
+        padding-left: 4em;
+        text-indent: -4em;
+        > a:first-child::before { text-indent: 0; }
+      }
+
+      /* Filename bar in one piece with the code below it */
+      main .code-with-filename .code-with-filename-file[class] {
+        background-color: $navbar-bg;
+        border: 0;
+        pre { padding: 0.15em 0; background-color: transparent; }
+      }
+
+      @if $is-dark { .progress { --bs-progress-bg: #{$brand-fern}; } }
+      .card { --bs-card-cap-bg: #{if($is-dark, $brand-fern, $brand-mist-light)}; }
+
+      /* Mermaid sets its own gray behind arrow labels */
+      .labelBkg, .edgeLabel p { background-color: $body-bg !important; }
+
+      /* Graphviz diagrams in the text color without a background, except for shapes with their own fill */
+      svg > .graph {
+        > polygon[fill="white"] { fill: none; }
+        [stroke="black"] { stroke: $body-color; }
+        .edge [fill="black"], text:not([fill]) { fill: $body-color; }
+        :is(.node, .cluster):has(> [fill]:not([fill="none"], text)) text:not([fill]) { fill: $brand-ink; }
+      }
+
+      /* Inline backgrounds are picked against light mode text */
+      main [style*="background-color"] { color: $brand-ink; }
+
+      /* Code blocks without a language look like the others */
+      pre:not(.sourceCode) { padding: 0.4em; background-color: if($is-dark, $brand-pine, $brand-smoke); border-radius: $border-radius; }
+
+      /* Code blocks inside lists and tables have no inline code background */
+      pre.sourceCode code.sourceCode { background-color: transparent; }
+
+      /* Wide content stays inside its box on small screens */
+      .grid > * { min-width: 0; }
+      .math.display { display: block; overflow: auto hidden; }
+      main p:has(> .math.inline) { overflow: auto hidden; }
+      main .table code { overflow-wrap: anywhere; }
+  quarto:
+    format:
+      html:
+        title-block-banner: true
+        fig-align: left
+        highlight-style:
+          light: arrow
+          dark: nord
+      revealjs:
+        # Quarto would otherwise use the small logo here
+        logo:
+          light: nbis-scilifelab
+          dark: nbis-scilifelab-dark
+        width: 1280
+        height: 720
+        fontsize: 27px
+        fig-align: left
+        title-slide-attributes:
+          data-background-color: "#e9f2d1"
+        revealjs-plugins:
+          - brand-folium
+      dashboard:
+        logo:
+          light: nbis-scilifelab
+          dark: nbis-scilifelab-dark
+      typst:
+        logo:
+          light: nbis-scilifelab
+          dark: nbis-scilifelab-dark
