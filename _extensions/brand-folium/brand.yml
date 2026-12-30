@@ -281,17 +281,26 @@ defaults:
       .btn-xs { --bs-btn-padding-y: 0.125rem; --bs-btn-padding-x: 0.25rem; --bs-btn-font-size: 0.75rem; }
       main .btn { --bs-btn-border-radius: 0.4em; } /* scales with button size */
       main p > .btn { margin-block: 0.2rem; }
+      $main: if($is-dark, $brand-lime-dark, $primary);
       @mixin button($fill, $ink) {
-        @include button-variant($fill, $fill, $ink, darken($fill, 5%), darken($fill, 5%), $ink, darken($fill, 10%), darken($fill, 10%), $ink, $fill, $fill, $ink);
+        $hover: if($is-dark, lighten($fill, 5%), darken($fill, 5%));
+        $active: if($is-dark, lighten($fill, 10%), darken($fill, 10%));
+        @include button-variant($fill, $fill, $ink, $hover, $hover, $ink, $active, $active, $ink, $fill, $fill, $ink);
       }
-      :where(main) .btn:where(:not([class*="btn-outline"], .btn-link, .btn-light, .btn-dark)), .btn.code-tools-button { @include button($primary, $brand-smoke); }
-      .badge:not([class*="bg-"]) { color: $brand-smoke; background-color: $primary; border-radius: $border-radius; }
+      :where(main) .btn:where(:not([class*="btn-outline"], .btn-link, .btn-light, .btn-dark)), .btn.code-tools-button { @include button($main, $brand-smoke); }
+      .badge:not([class*="bg-"]) { color: $brand-smoke; background-color: $main; border-radius: $border-radius; }
       $inks: ("primary": $brand-smoke, "secondary": $brand-ink, "tertiary": $brand-ink);
+      $fills: ();
+      @if $is-dark {
+        $inks: ("primary": $brand-smoke, "secondary": $brand-lime-light, "tertiary": $brand-mist);
+        $fills: ("primary": $main, "secondary": $brand-canopy, "tertiary": $brand-fern);
+      }
       $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
       @each $name, $color in $colors {
         $ink: map-get($inks, $name) or color-contrast($color);
-        main .btn-#{$name} { @include button($color, $ink); }
-        .badge.badge-#{$name} { color: $ink; background-color: $color; }
+        $fill: map-get($fills, $name) or $color;
+        main .btn-#{$name} { @include button($fill, $ink); }
+        .badge.badge-#{$name} { color: $ink; background-color: $fill; }
         .alert.alert-#{$name} {
           color: $body-color;
           background-color: mix($body-bg, $color, 85%);
@@ -396,7 +405,7 @@ defaults:
         [multiple] option:checked { -webkit-text-fill-color: color-contrast($primary); background: linear-gradient($primary, $primary); }
         textarea { @extend .form-control; }
         button:not([class]), form[class] button { @extend .btn; }
-        form[class] .btn.btn-quarto[class] { @include button($primary, $brand-smoke); }
+        form[class] .btn.btn-quarto[class] { @include button($main, $brand-smoke); }
         table { @extend .table; }
         /* Tables keep the row height that Observable uses to fit the number of rows */
         form[class*="table"] {

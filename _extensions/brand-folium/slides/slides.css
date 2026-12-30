@@ -45,13 +45,28 @@
   table { font-size: 0.8em; }
   table :is(th, td) { vertical-align: middle; }
 
-  /* Buttons and badges, plain ones look like the primary ones */
-  :is(.btn, .badge, :where(.observablehq button:not([class]))) { display: inline-block; color: var(--brand-smoke); background: var(--brand-lime); border-radius: 6px; }
+  /* Buttons and badges are darker in dark decks and on slides with a dark background */
+  &, .has-light-background {
+    --primary: var(--brand-lime);
+    --secondary: var(--brand-lime-light);
+    --secondary-text: var(--brand-ink);
+    --tertiary: var(--brand-mist);
+    --tertiary-text: var(--brand-ink);
+  }
+  .quarto-dark &, .has-dark-background {
+    --primary: var(--brand-lime-dark);
+    --secondary: var(--brand-canopy);
+    --secondary-text: var(--brand-lime-light);
+    --tertiary: var(--brand-fern);
+    --tertiary-text: var(--brand-mist);
+  }
+  /* Plain ones look like the primary ones */
+  :is(.btn, .badge, :where(.observablehq button:not([class]))) { display: inline-block; color: var(--brand-smoke); background: var(--primary); border-radius: 6px; }
   :is(.btn, :where(.observablehq button:not([class]))) { padding: 0.35em 0.75em; line-height: 1.2; border-radius: 0.4em; }
   .badge { padding: 0.05em 0.4em; font-size: 0.8em; vertical-align: baseline; }
   :is(.btn, .badge) a { color: inherit; text-decoration: none; }
-  :is(.btn-secondary, .badge-secondary) { color: var(--brand-ink); background: var(--brand-lime-light); }
-  :is(.btn-tertiary, .badge-tertiary) { color: var(--brand-ink); background: var(--brand-mist); }
+  :is(.btn-secondary, .badge-secondary) { color: var(--secondary-text); background: var(--secondary); }
+  :is(.btn-tertiary, .badge-tertiary) { color: var(--tertiary-text); background: var(--tertiary); }
 
   blockquote {
     width: auto;
