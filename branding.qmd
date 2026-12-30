@@ -24,9 +24,9 @@ Lime is the accent. The four other greens are its deeper and lighter relatives.
 
 ```{=html}
 <div class="fb-sheets">
-<div class="fb-texture" style="--c: var(--brand-lime); --ink: var(--brand-ink)"><span class="fb-name">lime</span><span class="fb-hex">{{< brand color lime >}}</span><p>Primary buttons and badges, notes</p></div>
-<div class="" style="--c: var(--brand-lime-dark); --ink: var(--brand-white)"><span class="fb-name">lime-dark</span><span class="fb-hex">{{< brand color lime-dark >}}</span><p>Links in light mode, the current page in the navbar</p></div>
-<div class="" style="--c: var(--brand-lime-light); --ink: var(--brand-ink)"><span class="fb-name">lime-light</span><span class="fb-hex">{{< brand color lime-light >}}</span><p>Secondary buttons, links in dark mode</p></div>
+<div class="fb-texture" style="--c: var(--brand-lime); --ink: var(--brand-ink)"><span class="fb-name">lime</span><span class="fb-hex">{{< brand color lime >}}</span><p>Primary buttons and badges in light mode, notes</p></div>
+<div class="" style="--c: var(--brand-lime-dark); --ink: var(--brand-white)"><span class="fb-name">lime-dark</span><span class="fb-hex">{{< brand color lime-dark >}}</span><p>Links in light mode, the current page in the navbar, primary buttons in dark mode</p></div>
+<div class="" style="--c: var(--brand-lime-light); --ink: var(--brand-ink)"><span class="fb-name">lime-light</span><span class="fb-hex">{{< brand color lime-light >}}</span><p>Secondary buttons in light mode, links in dark mode</p></div>
 <div class="" style="--c: var(--brand-mist); --ink: var(--brand-ink)"><span class="fb-name">mist</span><span class="fb-hex">{{< brand color mist >}}</span><p>Banner and navbar</p></div>
 <div class="" style="--c: var(--brand-mist-light); --ink: var(--brand-ink)"><span class="fb-name">mist-light</span><span class="fb-hex">{{< brand color mist-light >}}</span><p>Blockquotes</p></div>
 </div>
@@ -53,8 +53,8 @@ Dark mode moves to deep greens with soft, light text.
 ```{=html}
 <div class="fb-lines">
 <div class="" style="--c: var(--brand-moss); --ink: var(--brand-lichen)"><span class="fb-name">moss</span><span class="fb-hex">{{< brand color moss >}}</span><p>Page</p></div>
-<div class="" style="--c: var(--brand-canopy); --ink: var(--brand-mist)"><span class="fb-name">canopy</span><span class="fb-hex">{{< brand color canopy >}}</span><p>Banner and navbar</p></div>
-<div class="" style="--c: var(--brand-fern); --ink: var(--brand-lichen)"><span class="fb-name">fern</span><span class="fb-hex">{{< brand color fern >}}</span><p>Inline code and blockquotes</p></div>
+<div class="" style="--c: var(--brand-canopy); --ink: var(--brand-mist)"><span class="fb-name">canopy</span><span class="fb-hex">{{< brand color canopy >}}</span><p>Banner, navbar, secondary buttons</p></div>
+<div class="" style="--c: var(--brand-fern); --ink: var(--brand-lichen)"><span class="fb-name">fern</span><span class="fb-hex">{{< brand color fern >}}</span><p>Inline code, blockquotes, tertiary buttons</p></div>
 <div class="" style="--c: var(--brand-pine); --ink: var(--brand-lichen)"><span class="fb-name">pine</span><span class="fb-hex">{{< brand color pine >}}</span><p>Code blocks</p></div>
 <div class="" style="--c: var(--brand-lichen); --ink: var(--brand-ink)"><span class="fb-name">lichen</span><span class="fb-hex">{{< brand color lichen >}}</span><p>Text</p></div>
 <div class="" style="--c: var(--brand-stone); --ink: var(--brand-ink)"><span class="fb-name">stone</span><span class="fb-hex">{{< brand color stone >}}</span><p>Footer text</p></div>
@@ -235,7 +235,7 @@ Badges, callouts and code blocks share a 6px corner radius. The corners of butto
 
 [Primary]{.badge .badge-primary} [Secondary]{.badge .badge-secondary} [Tertiary]{.badge .badge-tertiary}
 
-A button or badge without a type looks like the primary one.
+A button or badge without a type looks like the primary one. All of them take darker greens in dark mode.
 
 Callouts have a neutral border. The type shows in the tint of the header.
 
@@ -297,13 +297,13 @@ Normal text needs at least 4.5:1 to reach the WCAG AA level.
 <figure><div class="fb-sample" style="--c: var(--brand-white); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">white</span></div></div><figcaption><strong>15.0:1</strong> Text</figcaption></figure>
 <figure><div class="fb-sample" style="--c: var(--brand-mist); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">mist</span></div></div><figcaption><strong>12.9:1</strong> Titles on the banner</figcaption></figure>
 <figure><div class="fb-sample" style="--c: var(--brand-smoke); --ink: var(--brand-steel)"><div><span class="text-nowrap">steel</span> on <span class="text-nowrap">smoke</span></div></div><figcaption><strong>5.3:1</strong> Code</figcaption></figure>
-<figure><div class="fb-sample" style="--c: var(--brand-lime-light); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">lime-light</span></div></div><figcaption><strong>9.4:1</strong> Secondary buttons</figcaption></figure>
+<figure><div class="fb-sample" style="--c: var(--brand-lime-light); --ink: var(--brand-ink)"><div><span class="text-nowrap">ink</span> on <span class="text-nowrap">lime-light</span></div></div><figcaption><strong>9.4:1</strong> Secondary buttons in light mode</figcaption></figure>
 <figure><div class="fb-sample" style="--c: var(--brand-white); --ink: var(--brand-lime-dark)"><div><span class="text-nowrap">lime-dark</span> on <span class="text-nowrap">white</span></div></div><figcaption><strong>5.4:1</strong> Links in light mode</figcaption></figure>
 <figure><div class="fb-sample" style="--c: var(--brand-moss); --ink: var(--brand-lime-light)"><div><span class="text-nowrap">lime-light</span> on <span class="text-nowrap">moss</span></div></div><figcaption><strong>10.4:1</strong> Links in dark mode</figcaption></figure>
 </div>
 ```
 
-One combination is below that level by choice, to keep the look light: primary buttons and badges have smoke text on lime, at 2.1:1. Where the label has to be easy to read, choose a secondary or tertiary button, or set ink on lime at 6.4:1.
+One combination is below that level by choice, to keep the look light: primary buttons and badges in light mode have smoke text on lime, at 2.1:1. Where the label has to be easy to read, choose a secondary or tertiary button, or set ink on lime at 6.4:1.
 
 ## Using the colors
 
