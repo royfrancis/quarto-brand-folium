@@ -13,6 +13,7 @@ format: html
 - Light and dark mode
 - A quiet labyrinth texture on title banners and presentation covers
 - Styles for HTML documents, websites and RevealJS presentations
+- Observable JS widgets in the style of the brand
 - Shortcodes for the current year, date and time
 
 ## Install

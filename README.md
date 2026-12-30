@@ -15,6 +15,7 @@ A Quarto extension to add shared colors, fonts and light and dark mode to Quarto
 - Light and dark mode
 - A quiet labyrinth texture on title banners and presentation covers
 - Styles for HTML documents, websites and RevealJS presentations
+- Observable JS widgets in the style of the brand
 - Shortcodes for the current year, date and time
 
 ## Install
@@ -91,7 +92,6 @@ format:
 
 ## Acknowledgements
 
-- [folium](https://github.com/royfrancis/folium)
 - [brand.yml](https://posit-dev.github.io/brand-yml/)
 - [Quarto](https://quarto.org/)
 
