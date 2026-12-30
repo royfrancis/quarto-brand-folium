@@ -72,5 +72,5 @@ This brand carries the look of the [folium](https://github.com/royfrancis/folium
 | Shortcode | Output |
 |---|---|
 | `{{{< current_year >}}}` | Year, such as 2026 |
-| `{{{< current_date >}}}` | Date as DD-MM-YYYY |
+| `{{{< current_date >}}}` | Date as DD-MMM-YYYY |
 | `{{{< current_time >}}}` | Time as HH:MM:SS |
