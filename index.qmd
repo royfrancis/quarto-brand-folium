@@ -94,7 +94,7 @@ To update the extension to the latest version, run:
 quarto update royfrancis/quarto-brand-folium
 ```
 
-See the [Branding](branding.qmd) page for colors and type, and the [Report](report/index.qmd) and [Presentation](slides/index.qmd) for examples.
+See the [Branding](branding.qmd) page for colors and type, and the [Report](report/index.qmd), [Presentation](slides/index.qmd) and [Letterbox presentation](slides-letterbox/index.qmd) for examples.
 
 ### With other Folium projects
 
