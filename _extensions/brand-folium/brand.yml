@@ -159,6 +159,7 @@ defaults:
       navbar-bg: "if(lightness($body-bg) < 50%, $brand-canopy, $brand-mist)"
       navbar-fg: "if(lightness($body-bg) < 50%, $brand-mist, $brand-ink)"
       navbar-hl: "if(lightness($body-bg) < 50%, $brand-lime-light, $brand-lime-dark)"
+      dropdown-link-hover-bg: "if(lightness($body-bg) < 50%, $brand-canopy, $brand-smoke)"
       footer-bg: "$body-bg"
       footer-fg: "if(lightness($body-bg) < 50%, $brand-stone, $brand-gray)"
       quarto-search-collapse-icon-size: "1.1rem"
@@ -262,8 +263,8 @@ defaults:
       .smaller { font-size: 0.64em; }
       .smallest { font-size: 0.512em; }
 
-      /* Section numbers follow the heading color */
-      :is(h1, h2, h3, h4, h5, h6) .header-section-number { color: inherit; }
+      /* Section numbers follow the color of the heading or link */
+      .header-section-number { color: inherit; }
 
       /* Captions, margin notes and other muted text, which would otherwise take the pale secondary color */
       $muted: $footer-fg;
@@ -306,6 +307,7 @@ defaults:
       }
       /* Outline buttons that would be too faint */
       main .btn-outline-dark { @include button-outline-variant($body-color, $body-bg); }
+      .badge.bg-light.text-dark { color: $body-color !important; } /* both classes are dark in dark mode */
       main .btn-outline-secondary { --bs-btn-color: #{if($is-dark, $secondary, $body-color)}; }
       .btn a, .badge a { color: inherit !important; text-decoration: none; }
       @each $name, $color in map-merge($colors, ("light": $gray-500, "dark": $body-color)) {
