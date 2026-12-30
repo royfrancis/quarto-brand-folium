@@ -1,3 +1,16 @@
+-- Banner images of the brand, for HTML pages other than presentations
+if quarto.doc.is_format("html:js") and not quarto.doc.is_format("revealjs") then
+  quarto.doc.add_html_dependency({
+    name = "folium-banner",
+    version = "1.0.0",
+    stylesheets = { "assets/banner.css" },
+    resources = {
+      { name = "labyrinth.svg", path = "assets/labyrinth.svg" },
+      { name = "labyrinth-dark.svg", path = "assets/labyrinth-dark.svg" }
+    }
+  })
+end
+
 -- Date and time of rendering
 return {
   ['current_year'] = function()
